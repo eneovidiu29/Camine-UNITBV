@@ -1,0 +1,1499 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  width: 100%;
+  min-height: 100vh;         
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  font-family: UTSans;
+  background-color: #f2f0f0;
+  display: flex;
+  flex-direction: column;
+}
+
+@font-face {
+  font-family: "UTSans";
+  src: url("Font/UTSans-Medium.otf") format("woff2"),
+    url("Font/UTSans-Medium.otf") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UTSansLight";
+  src: url("Font/UTSans-Light.otf") format("woff2"),
+    url("Font/UTSans-Light.otf") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+#logo {
+  height: 80px;
+  padding-left: 1%;
+}
+
+.video {
+  position: sticky;
+  aspect-ratio: 16/9;
+  margin-bottom: -7px;
+  padding-bottom: 0;
+}
+
+.navbar {
+  position: fixed;
+  top: 0px;
+  width: 100%;
+  height: 90px; 
+  background-color: rgba(138, 138, 138, 0.555);
+  transition: all 0.5s;
+  display: flex;
+  align-items: center; 
+  padding: 0; 
+  justify-content: space-between;
+  z-index: 100;
+}
+
+.navbar:hover {
+  background-color: #ffffff;
+}
+
+
+
+header.navbar .space {
+  display: flex;              
+  flex-direction: row;        
+  align-items: stretch;     
+  height: 100%;
+  gap: 0;                    
+  padding-top: 0;            
+}
+
+/* Link-urile individuale */
+header.navbar .space a {
+  display: flex;              
+  align-items: center;        
+  justify-content: center;    
+  padding: 0 25px;            
+  text-decoration: none;
+  color: rgb(0, 0, 0);
+  font-size: 28px;           
+  font-family: "UTSans", monospace;
+  letter-spacing: 1px;
+  height: 100%;               
+  transition: all 0.3s ease;
+}
+
+
+header.navbar .space a:hover, 
+header.navbar .space a#active {
+  color: #025710;
+  background-color: rgba(0, 255, 106, 0.1); 
+  border-bottom: 4px solid #025710;       
+}
+
+/* --- USER MENU (DESKTOP) --- */
+
+header.navbar .user-menu {
+  display: flex;
+  flex-direction: row;
+  align-items: center;        /* Centrează elementele vertical */
+  height: 100%;               /* Ocupă toată înălțimea barei - IMPORTANT pentru centrare */
+  margin-left: 10px;          
+  padding-left: 25px;         /* Spațiu la stânga pentru linie */
+  gap: 15px;
+  position: relative;         /* Necesar pentru a poziționa linia */
+}
+
+/* LINIA SEPARATOARE (Controlată perfect) */
+header.navbar .user-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;                  
+  top: 50%;                  
+  transform: translateY(-50%);
+  height: 40px;               
+  width: 1px;               
+  background-color: #ccc;     
+}
+
+/* Nume user */
+header.navbar .user-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Iconiță user */
+header.navbar .user-name::before {
+  content: "👤";
+  font-size: 14px;
+  color: #4a9878;
+  background: #e8f5e9;
+  padding: 6px;
+  border-radius: 50%;
+}
+
+/* Buton Logout */
+header.navbar .signout-btn {
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  text-decoration: none;
+  padding: 6px 14px;
+  transition: all 0.3s ease;
+  white-space: nowrap;        /* Să nu se rupă textul */
+}
+
+header.navbar .signout-btn:hover {
+  background-color: #ffe5e5;
+  color: #d93025;
+}
+
+#active {
+  color: #025710;
+}
+
+/* --- NOU: Containerul care suprapune Imaginea și Tabelul --- */
+.banner-stack {
+  display: grid;
+  /* Definim o singură zonă de grilă numită "stack" */
+  grid-template-areas: "stack";
+  /* Ocupă tot spațiul disponibil pe lățime */
+  width: 100%;
+  /* Se asigură că ocupă spațiu vertical între header și footer */
+  flex-grow: 1;
+  position: relative;
+  /* Opțional: o înălțime minimă pentru aspect plăcut chiar dacă tabelul e gol */
+  min-height: 60vh;
+}
+
+/* Imaginea de fundal stă în spate (z-index: 1) */
+.banner-stack .mainimg {
+  grid-area: stack; /* Se pune în zona "stack" */
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Forțăm imaginea să acopere tot containerul fără să se deformeze */
+.banner-stack .mainimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tabelul stă în față (z-index: 2) și este centrat */
+/* Tabelul stă în față (z-index: 2) și este centrat */
+.banner-stack .tableContainer {
+  grid-area: stack;    /* Se pune în aceeași zonă "stack" */
+  z-index: 2;
+  
+  /* Centrare perfectă folosind Grid */
+  align-self: center;   /* Vertical */
+  justify-self: center; /* Orizontal */
+  
+  width: 87vw;          /* Lățimea dorită */
+  
+  /* --- FIX POZIȚIONARE --- */
+  /* Resetăm agresiv poziționarea veche ca să nu fugă în dreapta */
+  position: relative;
+  left: 0;             /* <--- IMPORTANT: Anulează vechiul "left: 50%" */
+  top: 0;
+  transform: none;
+  margin: 0 auto;      /* Siguranță suplimentară */
+  
+  /* --- FIX DESIGN --- */
+  background-color: rgb(113, 137, 119);
+  /* Padding egal stânga-dreapta pentru simetrie */
+  padding: 40px;       
+  border-radius: 20px;
+  opacity: 0.8;
+  transition: all 0.5s;
+  overflow-x: auto;    /* Scroll orizontal dacă e tabelul prea lat */
+}
+
+.dropdown {
+  overflow: hidden;
+}
+
+.dropdown-content {
+  display: none;
+  position: fixed;
+  right: 194px;
+  top: 96px;
+  background-color: #0a191e;
+  width: 178px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  float: none;
+  color: aliceblue;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 25px;
+}
+
+.dropdown-content a:hover {
+  background-color: aliceblue;
+  border-radius: 0;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.offers {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.offers a {
+  font-size: 100px;
+  color: #4a9878;
+  text-shadow: 4px 1px 4px #83ffcb;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.offers a:hover,
+.maintxt a:hover {
+  font-size: 150px;
+}
+
+.offer-images {
+  display: flex;
+  width: 100%;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.bundle {
+  position: relative;
+  width: 100%;
+}
+
+.offer-images img {
+  width: 100%;
+  filter: sepia(80%);
+  transition: all 0.5s;
+  margin-bottom: -20px;
+}
+
+.offer-images img:hover {
+  filter: none;
+}
+
+.offer-link {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 400%;
+  text-align: center;
+  z-index: 2;
+  color: #00eeb6;
+  border: 5px solid white;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.bundle:hover a {
+  background-color: rgba(0, 0, 0, 0.445);
+  border-radius: 10px;
+  transition: all 0.5s;
+}
+
+.footer {
+  position: relative;        
+  width: 100%;
+  background: #ffffff;
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  
+  margin-top: auto;          
+  z-index: 10;
+}
+
+.menu {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+.menu__item {
+  list-style: none;
+}
+
+.menu__link {
+  font-size: 1.2rem;
+  color: #000000;
+  margin: 0 10px;
+  display: inline-block;
+  transition: 0.5s;
+  text-decoration: none;
+  opacity: 0.75;
+  font-weight: 300;
+}
+
+.menu__link:hover {
+  color: #4a9878;
+}
+
+.footer p {
+  color: #000000;
+  margin-left: 29px;
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.maintxt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+}
+
+.maintxt a {
+  font-size: 100px;
+  color: #4a9878;
+  text-shadow: 4px 1px 4px #83ffcb;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.mainimg {
+  position: relative;
+}
+
+.mainimg img {
+  width: 100%;
+}
+
+.offer-selector {
+  position: absolute;
+  width: 100%;
+  top: 93.5px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 20;
+  justify-content: space-evenly;
+  display: flex;
+}
+
+.offer-selector button {
+  width: 33%;
+  height: 80px;
+  font-family: UTSans;
+  font-size: 50px;
+  letter-spacing: 25px;
+  background-color: aliceblue;
+  border-radius: 20px;
+  z-index: 20;
+  border: 0;
+  transition: all 0.3s;
+  display: inline;
+}
+
+.prices {
+  width: 100%;
+  position: absolute;
+  display: flex;
+  justify-content: space-around;
+  top: 62%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.price-card {
+  background-color: #0a191e;
+  width: 30%;
+  height: 500px;
+  border-radius: 40px;
+  text-align: center;
+  color: #4a9878;
+  letter-spacing: 5px;
+}
+
+.price-card > h1 {
+  font-size: 40px;
+}
+
+.price-card > h2 {
+  letter-spacing: 2px;
+}
+
+.price-card li {
+  margin: 40px 0;
+  font-size: 25px;
+}
+
+.offer-images a {
+  text-decoration: none;
+}
+
+.select_camine img {
+  width: 100%;
+  filter: grayscale(60%);
+  transition: all 0.5s;
+}
+
+.select_camine img:hover {
+  filter: none;
+}
+
+.select_camine {
+  vertical-align: top;
+  padding-bottom: 20px;
+}
+
+.camin {
+  position: relative;
+  width: 80%;
+  padding-left: 10%;
+  padding-right: 10%;
+  padding-top: 1.5%;
+  margin: auto;
+}
+
+#prim_camin {
+  padding-top: 8%;
+}
+
+.camin img {
+  border-radius: 20px;
+  margin-bottom: 2%;
+}
+
+.titlu_complex {
+  margin: auto;
+  font-size: 300%;
+  font-family: UTSans;
+  text-decoration: none;
+  color: #000000;
+}
+
+.titlu_complex:visited {
+  color: #000000;
+}
+
+.descriere {
+  font-size: 125%;
+  font-family: UTSansLight;
+}
+
+bold {
+  font-family: UTSans;
+}
+
+.facilitati {
+  display: flex;
+}
+
+.facilitati ul {
+  padding-left: 30px;
+}
+
+.contact_camine {
+  padding-left: 20px;
+  font-family: UTSansLight;
+  list-style-type: square;
+  color: rgb(113, 137, 119);
+}
+
+.contact-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.contact-left {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 20px;
+}
+.contact-left-title h2 {
+  font-weight: 600;
+  color: rgb(113, 137, 119);
+  font-size: 40px;
+  margin-bottom: 5px;
+}
+.contact-left-title hr {
+  border: none;
+  width: 120px;
+  height: 5px;
+  background-color: rgb(113, 137, 119);
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.contact-inputs {
+  width: 400px;
+  height: 50px;
+  border: none;
+  outline: none;
+  padding-left: 25px;
+  font-weight: 500;
+  color: #666;
+  border-radius: 50px;
+}
+
+.contact-left textarea {
+  height: 140px;
+  padding-top: 15px;
+  border-radius: 20px;
+}
+
+.contact-inputs:focus {
+  border: 2px solid rgb(113, 137, 119);
+}
+
+.contact-inputs::placeholder {
+  color: lightgray;
+}
+
+.contact-left button {
+  display: flex;
+  align-items: center;
+  padding: 15px 30px;
+  font-size: 16px;
+  color: #fff;
+  gap: 10px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(270deg, rgb(186, 230, 198), rgb(110, 158, 110));
+  cursor: pointer;
+}
+
+.contact-left button img {
+  height: 15px;
+}
+.contact-right img {
+  width: 500px;
+}
+
+.harta {
+  display: grid;
+  row-gap: 20px;
+  margin-top: -50px;
+}
+
+.harta select {
+  margin: auto;
+}
+
+.harta iframe {
+  width: 80%;
+  height: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  border-width: 0;
+}
+
+.tableContainer {
+  position: relative;         
+  width: 87vw;
+  margin: 140px auto 50px auto; 
+  
+  background-color: rgb(113, 137, 119);
+  padding: 4%;
+  border-radius: 20px;
+  opacity: 0.8;
+  transition: all 0.5s;
+  overflow-x: auto;
+  
+  top: auto;
+  left: auto;
+  transform: none;
+}
+
+.tableContainer table {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100%;             
+  border-collapse: collapse;
+  table-layout: auto !important; 
+}
+.tableContainer:hover {
+  opacity: 1;
+}
+
+.tableContainer h1 {
+  margin-top: -5vh;
+  font-size: 5vh;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.tableContainer th,
+td {
+  padding-left: 1.2vw;
+  padding-right: 1.2vw;
+  font-size: 2.5vh;
+}
+
+.tableContainer th {
+  border-left: #000000 solid;
+}
+
+.tableContainer th:first-of-type {
+  border-left: none;
+}
+
+.tableContainer input,
+select {
+  height: 25px;
+  border: none;
+  border-radius: 9px;
+  outline: none;
+}
+
+.tableContainer button {
+  display: flex;
+  align-items: center;
+  padding: 15px 30px;
+  font-size: 23px;
+  gap: 10px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(270deg, rgb(186, 230, 198), rgb(110, 158, 110));
+  cursor: pointer;
+  margin-right: auto;
+  margin-left: auto;
+  margin-top: 20px;
+  font-family: UTSans;
+  text-decoration: none;
+}
+
+.tableContainer button a {
+  text-decoration: none;
+  color: #000000;
+}
+
+#nr-masina {
+  width: 150px;
+}
+
+#ora-programare {
+  width: 100px;
+}
+
+.serviciiCamin{
+  display: block;
+  width: 60%;
+  margin: 14vh auto auto auto;
+  padding-top: 0;
+}
+
+.serviciiCamin a{
+text-decoration: none;
+}
+
+.serviciiCamin img{
+width: 100%;
+border-radius: 100px;
+}
+
+.servImg{
+  position: relative;
+  width: 100%;
+}
+
+.linkServicii{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 400%;
+  text-align: center;
+  z-index: 2;
+  color: #00eeb6;
+  border: 5px solid white;
+  border-radius: 40px;
+  text-decoration: none;
+  background-color: #00000080;
+}
+
+.popup {
+  width: 400px;
+  background: #ffffff;
+  border-radius: 6px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.1);
+  text-align: center;
+  padding: 0 30px 30px;
+  color: #333;
+  visibility: hidden;
+  transition: transform 0.4s, top 0.4s;
+}
+
+.open-popup {
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#tick, #cancel{
+  width:100px;
+  margin-top:-50px;
+  border-radius:50%;
+  box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+.popup h2{
+  font-size:38px;
+  font-weight:500;
+  margin:30px 0 10px;
+
+}
+
+.popup button{
+  width:10%;
+  margin-top:50px;
+  padding:10px 0;
+  background:#6fd649;
+  color: #fff;
+  border:0;
+  outline:none;
+  font-size:18px;
+  border-radius:4px;
+  cursor:pointer;
+  box-shadow:0 5px 5px rgba(0,0,0,0.2);
+
+}
+
+/* --- MESAJ SUCCES --- */
+.success-message {
+    background-color: #d4edda; /* Verde deschis */
+    color: #155724;            /* Text verde închis */
+    border: 1px solid #c3e6cb;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.adminContainer a{  float: left;
+  padding: 12px;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  font-size: 35px;
+  width: 33.33%; 
+  text-align: center; 
+  background-color:rgb(113, 137, 119);
+  border: #000 solid;
+}
+
+/* --- STILURI PAGINA ADMIN --- */
+
+/* Containerul butoanelor */
+.admin-links {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;            /* Spațiu între butoane */
+  max-width: 600px;     /* Să nu fie butoanele extrem de largi */
+  margin: 0 auto;       /* Centrare */
+}
+
+/* Buton individual */
+.admin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centrează textul */
+  gap: 15px;               /* Spațiu între iconiță și text */
+  
+  background-color: #ffffff; /* Alb */
+  color: #025710;            /* Text verde */
+  
+  padding: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+/* Hover pe buton */
+.admin-btn:hover {
+  background-color: #f0fff4; /* Verde foarte pal */
+  transform: translateY(-3px); /* Se ridică puțin */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* Iconița din buton */
+.admin-btn .icon {
+  font-size: 28px;
+}
+
+/* Textul de întâmpinare pe mobil să fie lizibil */
+#adminPanel p {
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 800px) {
+
+  body{
+    padding-top: 20%;
+  }
+  #logo {
+    height: 40px;
+    margin-left: auto;
+  }
+
+  .video {
+    position: sticky;
+    aspect-ratio: 1571/1920;
+    margin-bottom: -7px;
+    padding-bottom: 0;
+  }
+
+  .offers a{
+    font-size: 80px
+  }
+
+  .offers a:hover{
+    font-size: 80px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    padding: 1vh;
+    background-color: #fff; /* Solid background for better visibility */
+    flex-wrap: wrap;
+  }
+
+  .space {
+    display: none; /* Initially hide links */
+    flex-direction: column;
+    width: 100%; /* Stack links vertically */
+    align-items: center;
+    overflow: visible;
+  }
+.contact{
+  margin: auto;
+}
+  .space a {
+    padding: 10px 0;
+    font-size: 16px; /* Smaller font for mobile */
+    color: #000;
+  }
+
+  .hamburger {
+    display: flex; /* Show hamburger menu */
+    flex-direction: column;
+    cursor: pointer;
+  }
+
+  .hamburger div {
+    background-color: #000;
+    width: 30px;
+    height: 3px;
+    margin: 5px 0;
+  }
+
+  .hamburger.active + .space {
+    display: flex; /* Show the links when hamburger is active */
+  }
+
+  #active {
+    color: #025710;
+  }
+
+  .space {
+    height: 100%;
+    padding-top: 20px;
+  }
+
+  .dropdown {
+    overflow: hidden;
+  }
+  .contact-inputs {
+    width: 80vw;
+  }
+  .contact-right {
+    display: none;
+  }
+
+  .offer-images {
+    display: flex;
+    width: 100%;
+    margin-top: 0;
+    padding-top: 0;
+    flex-direction: column;
+
+  }
+  
+  .bundle {
+    position: relative;
+    width: 100%;
+  }
+  
+
+  
+  .offer-link {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 400%;
+    text-align: center;
+    z-index: 2;
+    color: #00eeb6;
+    background-color: rgba(0, 0, 0, 0.445);
+    border-radius: 10px;
+    text-decoration: none;
+  }
+  
+  .serviciiCamin{
+  display: block;
+  width: 80%;
+  margin: 4vh auto auto auto;
+  }
+
+  .serviciiCamin img{
+    
+  border-radius: 40px;
+    }
+    
+  
+  .servImg{
+    position: relative;
+    width: 100%;
+  }
+
+  .linkServicii{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 300%;
+    text-align: center;
+    z-index: 2;
+    color: #00eeb6;
+    border: 5px solid white;
+    border-radius: 20px;
+    text-decoration: none;
+    background-color: #00000080;
+  }
+  
+.tableContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgb(113, 137, 119);
+  padding: 5%;
+  border-radius: 20px;
+  width: 75vw;
+  opacity: 0.8;
+  transition: all 0.5s;
+  overflow-x:auto;
+}
+
+.tableContainer h1{
+  font-size:4vh;
+  padding-top: 6%;
+}
+
+.mainimg {
+ position:relative;
+}
+
+.mainimg img {
+  width: 100%;
+}
+}
+.navbar {
+  display: flex;
+  align-items: center;
+}
+.signin-btn{
+  margin-left: 20px;
+  padding: 8px 16px;
+  border: 2px solid #1e1e1e;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  color: #1e1e1e;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.signin-btn:hover{
+  background: #1e1e1e;
+  color: #fff;
+}
+
+.signin-btn:active{
+  transform: translateY(-1px);
+}
+.flash{
+  margin: 10px 0 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: "Segoe UI","Inter",Arial,sans-serif;
+  font-size: 14px;
+}
+.flash.error{ background: #ffe5e5; color:#7a0000; border:1px solid #ffb3b3; }
+.flash.ok{ background: #e7ffe7; color:#0a5a0a; border:1px solid #b9ffb9; }
+
+/* Asigură că pagina ocupă tot ecranul pentru centrare */
+.login-page-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Containerul principal care centrează cardul */
+.login-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100px; /* Spațiu pentru navbar */
+  padding-bottom: 40px;
+  width: 100%;
+}
+
+/* Cardul alb de autentificare */
+.login-card {
+  background: rgba(255, 255, 255, 0.95);
+  width: 420px;
+  max-width: 92%;
+  padding: 28px 26px;
+  border-radius: 14px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(2px);
+  margin: auto; /* Siguranță pentru centrare */
+}
+
+/* Titlul "Autentificare" */
+.login-card h2 {
+  font-family: "UTSans", monospace;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #1e1e1e;
+}
+
+/* Grupurile de input-uri */
+.login-group {
+  margin-bottom: 14px;
+}
+
+.login-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #333;
+  font-family: "UTSans", monospace;
+}
+
+.login-group input {
+  width: 100%;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid #cfcfcf;
+  padding: 0 12px;
+  font-size: 15px;
+  outline: none;
+  font-family: "UTSans", monospace;
+  background: #fff;
+  box-sizing: border-box; /* Important pentru padding */
+}
+
+.login-group input:focus {
+  border-color: #1e1e1e;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Zona de butoane */
+.login-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+/* Butonul de Login */
+.login-btn {
+  all: unset; /* Resetează stilurile default */
+  padding: 10px 24px;
+  border-radius: 8px;
+  background: #1e1e1e;
+  color: #fff;
+  font-family: "UTSans", monospace;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  text-align: center;
+}
+
+.login-btn:hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+
+/* Link-urile de jos (Cont nou / Resetare) */
+.login-links {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  font-family: "UTSans", monospace;
+}
+
+.login-links a {
+  color: #1e1e1e;
+  text-decoration: underline;
+  margin: 0 8px;
+}
+
+/* Mesajul de eroare (roșu) */
+.login-error {
+  background: #ffe5e5;
+  border: 1px solid #ffb3b3;
+  color: #7a0000;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 10px 0 16px;
+  font-family: "UTSans", monospace;
+  font-size: 14px;
+  text-align: center;
+}
+
+
+/* --- ADAPTARE MOBIL --- */
+@media (max-width: 800px) {
+
+   .login-card {
+    padding: 22px;
+    width: 90%;
+  }
+  body {
+    padding-top: 100px; /* Mai mult spațiu sus */
+  }
+
+  /* Hamburgerul */
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    margin-right: 20px; /* Să nu fie lipit de margine */
+  }
+
+  .hamburger div {
+    background-color: #000;
+    width: 30px;
+    height: 3px;
+    margin: 5px 0;
+  }
+
+  /* Navbar-ul pe mobil */
+  .navbar {
+    height: auto; /* Înălțime automată */
+    padding: 10px;
+    flex-wrap: wrap; /* Permite elementelor să cadă pe rânduri */
+  }
+
+  /* MENIUL ASCUNS (Default pe mobil) */
+  header.navbar .space {
+    display: none; /* IMPORTANT: Ascuns inițial */
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    background-color: #fff;
+    padding-bottom: 20px;
+    height: auto; /* Nu 100% ca pe desktop */
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+  }
+
+  /* MENIUL DESCHIS (Când dai click pe hamburger) */
+  /* JS pune clasa 'active' pe elementul .space */
+  header.navbar .space.active {
+    display: flex;
+  }
+
+  /* Link-urile pe mobil */
+  header.navbar .space a {
+    width: 100%;            /* Buton cât tot ecranul */
+    padding: 15px 0;
+    font-size: 18px;
+    border-bottom: 1px solid #f9f9f9;
+    height: auto;           /* Resetăm înălțimea fixă de desktop */
+  }
+
+  header.navbar .space a:hover {
+    background-color: #f0f0f0;
+    border-bottom: 1px solid #f9f9f9; /* Scoatem linia verde groasă de desktop */
+  }
+
+ header.navbar .user-menu {
+    border-left: none;        /* Siguranță */
+    margin-left: 0;
+    margin-top: 20px;
+    padding-left: 0;          /* Resetăm padding-ul de desktop */
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+    justify-content: center;
+  }
+
+  header.navbar .user-menu::before {
+    display: none;
+  }
+
+  /* --- TRANSFORMARE TABELE ÎN CARDURI (MOBIL) --- */
+
+  /* 1. Resetăm comportamentul de tabel și îl facem blocuri verticale */
+  .tableContainer table, 
+  .tableContainer thead, 
+  .tableContainer tbody, 
+  .tableContainer th, 
+  .tableContainer td, 
+  .tableContainer tr { 
+    display: block; 
+    width: 100%;
+  }
+
+  /* 2. Ascundem capul de tabel (Titlurile: Nume, Serie, etc.) */
+  /* Deoarece pe mobil câmpurile sunt unul sub altul, ne bazăm pe placeholder */
+  .tableContainer thead tr { 
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  /* 3. Stilizăm fiecare RÂND ca pe un CARD */
+  .tableContainer tbody tr { 
+    background-color: #f9f9f9;  /* Fundal deschis */
+    border: 2px solid #ddd;     /* Chenar gri */
+    border-radius: 15px;        /* Colțuri rotunjite */
+    margin-bottom: 20px;        /* Spațiu între carduri */
+    padding: 15px;              /* Spațiu interior */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Umbră fină */
+  }
+
+  /* 4. Resetăm stilul celulelor */
+  .tableContainer td { 
+    border: none;
+    position: relative;
+    padding: 5px 0;             /* Spațiu vertical între input-uri */
+    text-align: left;           /* Aliniere la stânga */
+  }
+
+  /* 5. Facem input-urile și select-urile mari și ușor de apăsat */
+  .tableContainer input,
+  .tableContainer select {
+    width: 100%;                /* Lățime completă */
+    height: 50px;               /* Înălțime mare pentru degete (touch-friendly) */
+    font-size: 16px;            /* Font citibil */
+    padding: 10px;
+    border: 1px solid #ccc;     /* Chenar vizibil */
+    border-radius: 8px;
+    background-color: #fff;
+    margin-bottom: 5px;
+    box-sizing: border-box;     /* Asigură că padding-ul nu strică lățimea */
+  }
+
+  /* 6. Butonul de ștergere (X) de la finalul rândului */
+  .tableContainer .delete-row {
+    width: 100%;
+    background-color: #ff4d4d;
+    color: white;
+    margin-top: 10px;
+    justify-content: center;
+  }
+
+  /* 7. Ajustăm containerul general să nu fie fix */
+  .tableContainer {
+    width: 90vw;                /* 90% din lățimea ecranului */
+    height: auto;               /* Înălțime automată */
+    position: relative;         /* Resetăm poziționarea absolută dacă încurcă */
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 120px auto 50px auto; /* Spațiu sus (pentru navbar) și jos */
+    overflow-x: hidden;         /* Ascundem scroll-ul orizontal */
+  }
+
+  /* Ascundem numerotarea (1., 2.) dacă ocupă loc degeaba */
+  .tableContainer td:first-child {
+     font-weight: bold;
+     text-align: center;
+     margin-bottom: 10px;
+     border-bottom: 1px solid #eee;
+  }
+
+  /* --- SUPRAPUNERE CORECTĂ PE MOBIL (CSS Grid) --- */
+  
+  /* Containerul părinte devine Grid */
+  .mainimg {
+    display: grid;
+    grid-template-columns: 1fr; /* O singură coloană */
+    align-items: start;         /* Aliniere sus */
+    margin-top: -5px;           /* Mică ajustare dacă e spațiu alb */
+  }
+
+  /* Imaginea și Tabelul sunt forțate în aceeași poziție (rând 1, coloana 1) */
+  .mainimg img,
+  .tableContainer {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* Imaginea se întinde pe toată înălțimea formularului */
+  .mainimg img {
+    width: 100%;
+    height: 100%;       /* Se întinde cât e nevoie */
+    object-fit: cover;  /* Umple spațiul fără să se deformeze */
+    z-index: 1;         /* Stă în spate */
+    min-height: 100vh;  /* Opțional: minim înălțimea ecranului */
+  }
+
+  .tableContainer {
+    position: relative; 
+    z-index: 2;        
+    width: 90%;        
+    margin: 40px auto; 
+    top: 0;             
+    left: 0;            
+    transform: none;    
+    background-color: rgba(113, 137, 119, 0.95); 
+    opacity: 1 !important; 
+    height: auto;    
+    padding-top: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);   
+  }
+  
+  .tableContainer:hover {
+    opacity: 1 !important;
+    transform: none;
+  }
+  .tableContainer h1 {
+     font-size: 24px;    
+     margin-top: 0;       
+     margin-bottom: 20px;  
+     line-height: 1.2;    
+     padding: 0 10px;      
+  }
+
+  /* --- ETICHETE VIZIBILE PE MOBIL --- */
+
+  /* Stilul general pentru etichete (Textul de deasupra căsuței) */
+  .tableContainer td::before {
+    display: block;             /* Apare pe rând propriu */
+    font-weight: 700;           /* Îngroșat */
+    font-size: 14px;            /* Mărime potrivită */
+    margin-bottom: 4px;         /* Spațiu până la input */
+    color: #025710;             /* Verdele brandului */
+    text-transform: uppercase;  /* Litere mari pentru claritate */
+    letter-spacing: 0.5px;
+  }
+
+  /* === PAGINA DECONTĂRI (id="pageDecontare") === */
+  /* Coloana 1 e numărul curent, nu punem etichetă */
+  #pageDecontare td:nth-of-type(1)::before { content: "Seria Abonament"; }
+  #pageDecontare td:nth-of-type(2)::before { content: "Ruta Abonament"; }
+  #pageDecontare td:nth-of-type(3)::before { content: "Tip Abonament"; }
+  #pageDecontare td:nth-of-type(4)::before { content: "Data"; }
+  #pageDecontare td:nth-of-type(5)::before { content: "Valoare (lei)"; }
+
+  #pageDecontare2 td:nth-of-type(2)::before { content: "Seria Abonament"; }
+  #pageDecontare2 td:nth-of-type(3)::before { content: "Ruta Abonament"; }
+  #pageDecontare2 td:nth-of-type(4)::before { content: "Tip Abonament"; }
+  #pageDecontare2 td:nth-of-type(5)::before { content: "Data"; }
+  #pageDecontare2 td:nth-of-type(6)::before { content: "Valoare (lei)"; }
+
+  /* === PAGINA PROGRAMĂRI (id="pageProgramare") === */
+  #pageProgramare td:nth-of-type(1)::before { content: "Nume"; }
+  #pageProgramare td:nth-of-type(2)::before { content: "Complex"; }
+  #pageProgramare td:nth-of-type(3)::before { content: "Cămin"; }
+  #pageProgramare td:nth-of-type(4)::before { content: "Etaj"; }
+  #pageProgramare td:nth-of-type(5)::before { content: "Nr. Mașină"; }
+  #pageProgramare td:nth-of-type(6)::before { content: "Data Programării"; }
+  #pageProgramare td:nth-of-type(7)::before { content: "Ora"; }
+
+  #pageProgramare2 td:nth-of-type(2)::before { content: "Nume"; }
+  #pageProgramare2 td:nth-of-type(3)::before { content: "Complex"; }
+  #pageProgramare2 td:nth-of-type(4)::before { content: "Cămin"; }
+  #pageProgramare2 td:nth-of-type(5)::before { content: "Etaj"; }
+  #pageProgramare2 td:nth-of-type(6)::before { content: "Nr. Mașină"; }
+  #pageProgramare2 td:nth-of-type(7)::before { content: "Data Programării"; }
+  #pageProgramare2 td:nth-of-type(8)::before { content: "Ora"; }
+
+
+  /* === PAGINA CAZARE (id="preCazare") === */
+  #preCazare td:nth-of-type(1)::before { content: "Nume"; }
+  #preCazare td:nth-of-type(2)::before { content: "Facultate"; }
+  #preCazare td:nth-of-type(3)::before { content: "Medie"; }
+  #preCazare td:nth-of-type(4)::before { content: "CNP"; }
+  #preCazare td:nth-of-type(5)::before { content: "E-mail"; }
+  #preCazare td:nth-of-type(6)::before { content: "An Studiu"; }
+  #preCazare td:nth-of-type(7)::before { content: "Caz Special"; }
+
+  #preCazare2 td:nth-of-type(2)::before { content: "Nume"; }
+  #preCazare2 td:nth-of-type(3)::before { content: "Facultate"; }
+  #preCazare2 td:nth-of-type(4)::before { content: "Medie"; }
+  #preCazare2 td:nth-of-type(5)::before { content: "CNP"; }
+  #preCazare2 td:nth-of-type(6)::before { content: "E-mail"; }
+  #preCazare2 td:nth-of-type(7)::before { content: "An Studiu"; }
+  #preCazare2 td:nth-of-type(8)::before { content: "Caz Special"; }
+
+  .banner-stack .tableContainer {
+    align-self: start !important; /* <--- CHEIA: Se aliniază sus, nu la mijloc */
+    
+    /* Ajustăm marginile pentru a face loc la Header și Footer */
+    margin-top: 130px !important;    /* Spațiu generos sub bara de meniu */
+    margin-bottom: 80px !important;  /* Spațiu generos deasupra footer-ului */
+    
+    /* Ne asigurăm că lățimea și poziția sunt corecte */
+    width: 90% !important;
+    left: 0 !important;
+    transform: none !important;
+  }
+}
